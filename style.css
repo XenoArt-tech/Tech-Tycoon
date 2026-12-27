@@ -1,0 +1,252 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b0a12;
+  color: #f4f1fa;
+  font-family: Arial, sans-serif;
+  padding-bottom: 30px;
+}
+
+.topbar {
+  background: #171326;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #30264a;
+}
+
+.topbar h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.topbar h1 span {
+  color: #a78bfa;
+}
+
+.topbar small, .stat small {
+  color: #9d94b3;
+  font-size: 11px;
+}
+
+.day-box {
+  background: #29203e;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #c4b5fd;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat, .progress-card, .panel {
+  background: #171326;
+  border: 1px solid #30264a;
+  border-radius: 13px;
+  padding: 15px;
+}
+
+.stat h2 {
+  font-size: 17px;
+  margin-top: 9px;
+  color: #c4b5fd;
+  overflow-wrap: anywhere;
+}
+
+.progress-card {
+  margin-top: 13px;
+}
+
+.between {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 9px 0;
+}
+
+.progress {
+  height: 8px;
+  background: #30264a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: #a78bfa;
+  transition: width .3s;
+}
+
+#message, .muted {
+  color: #a49bb7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.navigation {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+button {
+  border: 0;
+  background: #7045c5;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.nav {
+  background: #201a30;
+  white-space: nowrap;
+}
+
+.nav.active {
+  background: #7045c5;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+}
+
+.tab h2 {
+  margin-bottom: 14px;
+  font-size: 21px;
+}
+
+.panel {
+  margin: 12px 0;
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+  color: #c4b5fd;
+}
+
+.panel p {
+  margin: 8px 0;
+}
+
+.panel button {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.choice {
+  background: #241d36;
+  border: 1px solid #49366d;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 105px;
+}
+
+.choice span {
+  font-size: 25px;
+}
+
+.choice small {
+  color: #b9a8dc;
+}
+
+.slot-count {
+  background: #251c39;
+  padding: 12px;
+  border-radius: 9px;
+  color: #c4b5fd;
+  margin: 12px 0;
+}
+
+.job, .product-row, .inventory-row, .research-row {
+  background: #211a31;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 9px;
+}
+
+.job small, .product-row small {
+  color: #a49bb7;
+  display: block;
+  margin-top: 6px;
+}
+
+.job-progress {
+  height: 6px;
+  background: #403455;
+  margin-top: 9px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.job-progress div {
+  height: 100%;
+  background: #a78bfa;
+}
+
+.research-row button {
+  width: auto;
+  min-width: 100px;
+}
+
+.danger {
+  background: #a83248;
+  width: 100%;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #716783;
+  font-size: 11px;
+  padding: 25px 10px;
+}
+
+@media (max-width: 420px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats .stat:last-child {
+    grid-column: span 2;
+  }
+
+  .stat h2 {
+    font-size: 16px;
+  }
+}

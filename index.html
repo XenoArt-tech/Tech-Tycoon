@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Tycoon | KEJA GAMES HUB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>TECH<span> TYCOON</span></h1>
+    <small>XENOTECH INDUSTRIES</small>
+  </div>
+  <div class="day-box">DAY <strong id="day">1</strong></div>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat">
+      <small>COMPANY BALANCE</small>
+      <h2 id="money">₦100,000</h2>
+    </div>
+    <div class="stat">
+      <small>RESEARCH POINTS</small>
+      <h2 id="research">20</h2>
+    </div>
+    <div class="stat">
+      <small>COMPANY LEVEL</small>
+      <h2 id="level">1</h2>
+      <small id="rank">Startup</small>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div class="between">
+      <strong>Company experience</strong>
+      <span id="xpText">0 / 100 XP</span>
+    </div>
+    <div class="progress"><div id="xpBar"></div></div>
+    <p id="message">Welcome to XenoTech. Build your technology empire.</p>
+  </section>
+
+  <nav class="navigation">
+    <button class="nav active" data-tab="overview">Overview</button>
+    <button class="nav" data-tab="create">Create</button>
+    <button class="nav" data-tab="researchTab">Research</button>
+    <button class="nav" data-tab="company">Company</button>
+  </nav>
+
+  <section id="overview" class="tab active">
+    <h2>Company Overview</h2>
+    <div class="panel">
+      <h3>Daily financial report</h3>
+      <div class="between"><span>Product revenue</span><strong id="revenue">₦0</strong></div>
+      <div class="between"><span>Operating expenses</span><strong id="expenses">₦1,000</strong></div>
+      <div class="between"><span>Daily profit</span><strong id="profit">-₦1,000</strong></div>
+    </div>
+
+    <div class="panel">
+      <h3>Active development</h3>
+      <div id="jobs"><p class="muted">No active projects.</p></div>
+    </div>
+
+    <div class="panel">
+      <h3>Released products</h3>
+      <div id="products"><p class="muted">No products released yet.</p></div>
+    </div>
+
+    <div class="panel">
+      <h3>Component inventory</h3>
+      <div id="inventory"></div>
+    </div>
+  </section>
+
+  <section id="create" class="tab">
+    <h2>Development Centre</h2>
+    <p class="muted">You can run up to three development projects at once.</p>
+    <div class="slot-count" id="slots">Development slots: 0 / 3</div>
+
+    <div class="panel">
+      <h3>Device development</h3>
+      <p class="muted">Build finished products using your available components.</p>
+      <div class="choices">
+        <button class="choice" onclick="startDevice('Phone')">
+          <span>📱</span><strong>Phone</strong><small>₦15,000</small>
+        </button>
+        <button class="choice" onclick="startDevice('Tablet')">
+          <span>📲</span><strong>Tablet</strong><small>₦22,000</small>
+        </button>
+        <button class="choice" onclick="startDevice('Laptop')">
+          <span>💻</span><strong>Laptop</strong><small>₦30,000</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Component development</h3>
+      <p class="muted">Develop proprietary hardware for your devices.</p>
+      <div id="componentChoices" class="choices"></div>
+    </div>
+  </section>
+
+  <section id="researchTab" class="tab">
+    <h2>Research Laboratory</h2>
+    <p class="muted">Spend research points to improve your technology.</p>
+    <div class="panel">
+      <h3>Available research</h3>
+      <div id="researchChoices"></div>
+    </div>
+  </section>
+
+  <section id="company" class="tab">
+    <h2>Company Management</h2>
+
+    <div class="panel">
+      <h3>Office</h3>
+      <p>Office level: <strong id="officeLevel">1</strong></p>
+      <p class="muted">Each upgrade increases product revenue by 10%.</p>
+      <button onclick="upgradeOffice()">Upgrade office · ₦20,000</button>
+    </div>
+
+    <div class="panel">
+      <h3>Employees</h3>
+      <p>Employees: <strong id="employees">1</strong></p>
+      <p class="muted">Employees improve development speed, but increase daily expenses.</p>
+      <button onclick="hireEmployee()">Hire developer · ₦10,000</button>
+    </div>
+
+    <div class="panel">
+      <h3>Marketing</h3>
+      <p class="muted">Boost product revenue for three in-game days.</p>
+      <button onclick="startMarketing()">Launch campaign · ₦3,000</button>
+      <p id="marketingStatus">No active campaign.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Company statistics</h3>
+      <div class="between"><span>Products released</span><strong id="productCount">0</strong></div>
+      <div class="between"><span>Components developed</span><strong id="componentCount">0</strong></div>
+      <div class="between"><span>Total revenue earned</span><strong id="totalRevenue">₦0</strong></div>
+    </div>
+
+    <button class="danger" onclick="resetGame()">Reset company</button>
+  </section>
+</main>
+
+<footer>KEJA GAMES HUB · TECH TYCOON V1</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
